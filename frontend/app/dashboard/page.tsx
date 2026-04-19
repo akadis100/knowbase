@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
     FileText,
@@ -9,16 +10,14 @@ import {
     Loader2,
     Sparkles,
     Upload,
-    Plus,
     TrendingUp,
-    ShieldCheck,
     Cpu,
     Zap,
     ExternalLink,
     RefreshCw,
     Activity,
     Database,
-    ZapOff
+    GitBranch
 } from "lucide-react";
 import api from "@/lib/api";
 import { useAuth } from "@/lib/AuthContext";
@@ -83,6 +82,32 @@ const MetricCard = ({ label, value, icon: Icon, color }: any) => (
             </svg>
         </div>
     </div>
+);
+
+const WorkspaceCard = ({
+    title,
+    description,
+    href,
+    icon: Icon,
+}: {
+    title: string;
+    description: string;
+    href: string;
+    icon: any;
+}) => (
+    <Link
+        href={href}
+        className="glass-card group block transition-transform duration-200 hover:-translate-y-1"
+    >
+        <div className="mb-4 flex items-center justify-between">
+            <div className="rounded-2xl bg-primary-500/10 p-3 text-primary-500">
+                <Icon className="h-6 w-6" />
+            </div>
+            <ExternalLink className="h-4 w-4 text-slate-400 transition-colors group-hover:text-primary-500" />
+        </div>
+        <h4 className="text-lg font-bold text-slate-900 dark:text-white">{title}</h4>
+        <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{description}</p>
+    </Link>
 );
 
 export default function DashboardPage() {
@@ -172,6 +197,29 @@ export default function DashboardPage() {
                     color="bg-indigo-500"
                     loading={loading}
                 />
+            </div>
+
+            <div className="space-y-4">
+                <div className="flex items-center justify-between gap-4">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white">Workspace Modules</h3>
+                    <span className="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+                        Explore more
+                    </span>
+                </div>
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <WorkspaceCard
+                        title="Knowledge Graph"
+                        description="Inspect document relationships, graph density, and retrieval coverage across your workspace."
+                        href="/dashboard/graph"
+                        icon={GitBranch}
+                    />
+                    <WorkspaceCard
+                        title="Analytics"
+                        description="Monitor ingestion volume, chat activity, search accuracy, and infrastructure health."
+                        href="/dashboard/analytics"
+                        icon={BarChart3}
+                    />
+                </div>
             </div>
 
             {/* Performance Metrics Section */}

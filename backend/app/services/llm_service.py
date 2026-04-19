@@ -7,7 +7,7 @@ methods for RAG response generation using Google Gemini.
 
 import warnings
 import asyncio
-from typing import AsyncGenerator
+from typing import AsyncGenerator, Optional
 
 with warnings.catch_warnings():
     warnings.simplefilter('ignore', FutureWarning)
@@ -15,7 +15,25 @@ with warnings.catch_warnings():
 
 from app.config import settings
 
-client = genai.Client(api_key=settings.GEMINI_API_KEY)
+_client: Optional["genai.Client"] = None
+
+
+def _get_client() -> "genai.Client":
+    """
+    Lazily creates the Gemini client.
+
+    This avoids crashing the whole API on import when `GEMINI_API_KEY` is not set.
+    Endpoints that need the LLM will raise a clear error instead.
+    """
+    global _client
+    if _client is not None:
+        return _client
+    if not settings.GEMINI_API_KEY:
+        raise RuntimeError(
+            "GEMINI_API_KEY is not set. Add it to `backend/.env` (see `backend/.env.example`)."
+        )
+    _client = genai.Client(api_key=settings.GEMINI_API_KEY)
+    return _client
 
 
 def _build_rag_prompt(query: str, context: str) -> str:
@@ -62,6 +80,7 @@ async def generate_rag_response(query: str, context: str) -> str:
     
     try:
         print(f"DEBUG: Generating RAG response for: '{query[:50]}...'")
+        client = _get_client()
         
         try:
             response = client.models.generate_content(
@@ -108,6 +127,7 @@ async def generate_rag_response_stream(query: str, context: str) -> AsyncGenerat
 
     try:
         print(f"DEBUG: Starting streaming response for: '{query[:50]}...'")
+        client = _get_client()
         
         # Try primary model with streaming
         try:

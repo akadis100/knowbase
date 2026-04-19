@@ -68,6 +68,9 @@ Unlike standard RAG implementations, KnowBase AI features **Hybrid Search** (com
 ### 1. Prerequisites
 - Docker & Docker Compose installed.
 - A **Google Gemini API Key** (Get one at [aistudio.google.com](https://aistudio.google.com/)).
+- If you are running **without Docker on Windows**, you also need:
+  - **PostgreSQL 15+** with the **pgvector** extension enabled
+  - A database named `knowbase`
 
 ### 2. Environment Setup
 Create a `.env` file in the `backend/` directory:
@@ -107,6 +110,26 @@ uvicorn app.main:app --reload
 ```bash
 cd frontend
 npm install
+npm run dev
+```
+
+#### Windows (PowerShell) quick start (no Docker)
+- **Backend**
+
+```powershell
+cd backend
+py -m venv .venv
+.\.venv\Scripts\pip.exe install -r requirements.txt
+# Note: in some Windows environments, --reload may fail to spawn subprocesses.
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+- **Frontend**
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.local.example .env.local
 npm run dev
 ```
 

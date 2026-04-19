@@ -2,9 +2,13 @@ __pycache__/
 *.py[cod]
 *$py.class
 venv/
+.venv/
 .env
 .pytest_cache/
 .coverage
 htmlcov/
 *.pdf
 *.log
+.mypy_cache/
+.ruff_cache/
+.vscode/

@@ -4,12 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
     LayoutDashboard,
-    UploadCloud,
     MessageSquare,
     Settings,
     ChevronRight,
     Database,
     BarChart3,
+    GitBranch,
     X
 } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
@@ -24,7 +24,7 @@ const menuItems = [
     { icon: LayoutDashboard, label: "Dashboard", href: "/dashboard" },
     { icon: Database, label: "Documents", href: "/dashboard/upload" },
     { icon: MessageSquare, label: "AI Chat", href: "/dashboard/chat" },
-    { icon: UploadCloud, label: "Knowledge Graph", href: "/dashboard/graph" },
+    { icon: GitBranch, label: "Knowledge Graph", href: "/dashboard/graph" },
     { icon: BarChart3, label: "Analytics", href: "/dashboard/analytics" },
 ];
 

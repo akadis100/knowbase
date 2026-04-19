@@ -4,7 +4,9 @@ from pydantic import field_validator
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "KnowBase AI"
-    DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:postgres@localhost:5432/knowbase")
+    # Default matches docker-compose.yml local credentials.
+    # For local dev without Docker, install Postgres + pgvector and create the `knowbase` DB.
+    DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql+asyncpg://postgres:password@localhost:5432/knowbase")
     
     JWT_SECRET: str = os.getenv("JWT_SECRET", "super-secret-key")
     ALGORITHM: str = "HS256"
